@@ -14,7 +14,7 @@ function SignupForm() {
 
   if (user) {
     navigate("/home");
-    return; // or a loading spinner
+    return;
   }
 
   function handleSubmit(e) {
