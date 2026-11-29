@@ -1,0 +1,15 @@
+function WishlistPageSkeleton() {
+  return (
+    <div className="space-y-2">
+      <h1 className="text-3xl font-black tracking-tighter text-header uppercase mb-8">
+        My Wishlist
+      </h1>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+        <p className="col-span-2 bg-zinc-800 h-46 animate-skeleton rounded-xl"></p>
+        <p className="col-start-3 col-span-1 bg-zinc-800 h-86 animate-skeleton rounded-xl"></p>
+      </div>
+    </div>
+  );
+}
+
+export default WishlistPageSkeleton;

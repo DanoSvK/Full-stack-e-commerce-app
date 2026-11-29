@@ -11,6 +11,7 @@ import WishlistCardList from "../components/WishlistCardList";
 import { WishlistContext } from "../context/WishlistContext";
 import { useContext } from "react";
 import { useDeleteAllWishlist } from "../features/wishlist/useDeleteAllWishlist";
+import WishlistPageSkeleton from "../components/skeletons/WishlistPageSkeleton";
 
 function WishlistPage() {
   const { user, isAuthLoading } = useAuth();
@@ -39,7 +40,7 @@ function WishlistPage() {
 
   // Guard before doing anything with products
   if (isFetchingProducts || (isFetchingWishlist && user)) {
-    return <CartPageSkeleton />;
+    return <WishlistPageSkeleton />;
   }
 
   if (productsError) return <LoaderError />;
