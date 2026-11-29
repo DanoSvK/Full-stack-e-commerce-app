@@ -7,8 +7,10 @@ function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setpasswordConfirm] = useState("");
-  const { signup, user, error, loading } = useAuth();
+
   const navigate = useNavigate();
+
+  const { signup, user, error, loading } = useAuth();
 
   if (user) {
     navigate("/home");
