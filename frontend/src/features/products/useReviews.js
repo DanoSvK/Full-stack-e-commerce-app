@@ -4,7 +4,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 
 export function useReviews() {
   const params = useParams();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const { data, isPending, error, refetch, isFetching } = useQuery({
     queryKey: ["review", params.prodId, searchParams.toString()],
