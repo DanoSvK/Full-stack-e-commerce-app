@@ -6,7 +6,7 @@ import { Filter, LayoutGrid, List, ArrowUpDown } from "lucide-react";
 
 import ProductList from "../features/products/ProductList";
 import FiltersSidebar from "../features/products/FiltersSidebar";
-import Pagination from "../ui/Pagination";
+import Pagination from "../components/Pagination";
 
 import ProductListSkeleton from "../components/skeletons/ProductListSkeleton";
 

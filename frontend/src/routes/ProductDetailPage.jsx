@@ -28,7 +28,7 @@ import ProductDetailPageSkeleton from "../components/skeletons/ProductDetailPage
 import LoaderError from "../ui/LoaderError";
 import StarsList from "../ui/StarsList";
 import ReviewSkeleton from "../components/skeletons/ReviewSkeleton";
-import Pagination from "../ui/Pagination";
+import Pagination from "../components/Pagination";
 import ProductReviewForm from "../features/products/ProductReviewForm";
 import { useUpdateReview } from "../features/products/useUpdateReview";
 import { WishlistContext } from "../context/WishlistContext";
