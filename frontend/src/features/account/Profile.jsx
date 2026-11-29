@@ -9,6 +9,7 @@ import { useAuth } from "../../context/AuthContext";
 import CustomerPropertySkeleton from "../../components/skeletons/CustomerPropertySkeleton";
 import ProductListSkeleton from "../../components/skeletons/CustomerPropertyListSkeleton";
 import LoaderError from "../../ui/LoaderError";
+import Spinner from "../../ui/Spinner";
 
 function Profile() {
   const [isEditingProps, setIsEditingProps] = useState(false);
@@ -229,7 +230,7 @@ function Profile() {
                 </div>
 
                 {isDeletingCustomerProperty && property.key === propertyKey ? (
-                  <img src="/loading.png" className="w-6 h-6 animate-spin" />
+                  <Spinner styles="w-6 h-6 animate-spin" />
                 ) : (
                   <button
                     className="hidden group-hover:block cursor-pointer hover:text-red-600 disabled:opacity-50 disabled:cursor-not-allowed"
