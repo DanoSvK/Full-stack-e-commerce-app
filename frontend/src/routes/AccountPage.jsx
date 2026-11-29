@@ -18,7 +18,7 @@ function AccountPage() {
 
   useEffect(
     () => setSearchParams({ tab: query || "profile" }),
-    [setSearchParams],
+    [setSearchParams, query],
   );
 
   const items = [
