@@ -38,12 +38,7 @@ function CheckoutPage() {
 
   const navigate = useNavigate();
 
-  const {
-    cartProducts,
-    onAddOneProduct,
-    onRemoveOneProduct,
-    onRemoveProductFromCart,
-  } = useCart();
+  const { cartProducts } = useCart();
 
   const {
     data: products,
