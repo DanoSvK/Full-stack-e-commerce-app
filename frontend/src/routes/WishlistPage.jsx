@@ -120,12 +120,18 @@ function WishlistPage() {
                 Keep browsing
               </Link>
               <button
+                type="button"
+                disabled={isDeletingWishlist}
                 className="rounded-xl border border-white/10 bg-zinc-900/50 px-4 py-2 text-sm font-bold text-main transition-colors hover:border-red-500/40 hover:text-red-400 cursor-pointer"
                 onClick={() => {
                   handleRemoveWishlist();
                 }}
               >
-                Clear all
+                {isDeletingWishlist
+                  ? "Deleting..."
+                  : deleteWishlistError
+                    ? "Try again"
+                    : "Clear all"}
               </button>
             </div>
           </div>
@@ -153,11 +159,21 @@ function WishlistPage() {
                     <p className="text-main">In stock</p>
                     <p className="text-header font-bold">{productsInStock}</p>
                   </div>
-                  <div className="border-t border-white/5 pt-4 flex justify-between items-baseline">
-                    <p className="text-header font-bold  ">Estimated value</p>
-                    <p className="font-black text-accent">
-                      {totalPrice.toFixed(2)} €
-                    </p>
+                  <div>
+                    <div className="border-t border-white/5 pt-4 flex justify-between items-baseline">
+                      <p className="text-header/50 font-bold  ">
+                        Estimated total without VAT
+                      </p>
+                      <p className="font-black text-accent/50">
+                        {totalBeforeTax.toFixed(2)} €
+                      </p>
+                    </div>
+                    <div className="flex justify-between items-baseline">
+                      <p className="text-header font-bold  ">Estimated total</p>
+                      <p className="font-black text-accent text-lg">
+                        {totalPrice.toFixed(2)} €
+                      </p>
+                    </div>
                   </div>
                   <p>
                     Move items to your cart when you are ready. Removing an item

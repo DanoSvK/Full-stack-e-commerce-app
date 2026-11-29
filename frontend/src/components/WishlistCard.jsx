@@ -5,6 +5,7 @@ import { CheckIcon, ShoppingCart, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useDeleteWishlistItem } from "../features/wishlist/useDeleteWishlistItem";
 import { WishlistContext } from "../context/WishlistContext";
+import Spinner from "../ui/Spinner";
 
 function WishlistCard({ product, user = {} }) {
   const { cartProducts, onAddOneProduct } = useCart();
@@ -36,16 +37,22 @@ function WishlistCard({ product, user = {} }) {
   return (
     // The parent exists as relative due to delete button living outside the main section so the delete icon is not affected by out of stock UI and hover effect
     <div className="relative">
-      <button
-        type="button"
-        aria-label="Remove item from cart"
-        className="absolute z-50 top-7 right-8 text-zinc-600 hover:text-red-500 transition-colors cursor-pointer"
-        onClick={() => handleRemoveFromWishlist(product.id)}
-      >
-        <Trash2 size={20} />
-      </button>
+      {isDeletingWishlistItem ? (
+        <Spinner styles="w-6 h-6 animate-spin absolute z-50 top-7 right-8" />
+      ) : (
+        <button
+          type="button"
+          aria-label="Remove item from cart"
+          disabled={isDeletingWishlistItem}
+          className="absolute z-50 top-7 right-8 text-zinc-600 hover:text-red-500 transition-colors cursor-pointer"
+          onClick={() => handleRemoveFromWishlist(product.id)}
+        >
+          <Trash2 size={20} />
+        </button>
+      )}
+
       <section
-        className={`glass-card p-6 rounded-2xl sm:flex sm:items-center sm:gap-4 group ${product.stock === 0 && "pointer-events-none opacity-50 cursor-not-allowed"}`}
+        className={`glass-card p-6 rounded-2xl sm:flex sm:items-center sm:gap-4 group ${product.stock === 0 && "pointer-events-none opacity-50 cursor-not-allowed"} ${deleteWishlistItemError && "border-red-500!"}`}
         key={product.id}
       >
         <div className="h-36 sm:h-28 w-full sm:w-28 rounded-xl overflow-hidden bg-zinc-900 shrink-0 cursor-pointer">

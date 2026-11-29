@@ -9,7 +9,7 @@ function Hero() {
   }
 
   return (
-    <article className="group animate-fade-in relative flex flex-col items-center min-h-[64vh] mt-40 gap-6 z-10">
+    <article className="group animate-fade-in relative flex flex-col items-center min-h-[90vh] mt-40 gap-6 z-10">
       <div className="absolute -top-16 left-[10%] w-64 h-64 md:w-96 md:h-96 bg-accent/20 rounded-full blur-[120px] animate-pulse" />
       <div className="absolute -top-16 right-0 -translate-x-1/2 w-64 h-64 md:w-96 md:h-96 bg-blue-700/15 rounded-full blur-[120px] animate-pulse delay-700" />
       <header className="animate-scale-up inline-block px-4 py-1.5 rounded-full bg-zinc-900/50 border border-white/10 text-xs font-bold tracking-widest text-accent uppercase">

@@ -2,6 +2,8 @@ import { Sparkles, Tag, Ticket } from "lucide-react";
 import PromoCard from "../components/PromoCard";
 import ProductList from "../features/products/ProductList";
 import { useProducts } from "../features/products/useProducts";
+import ProductListSkeleton from "../components/skeletons/ProductListSkeleton";
+import LoaderError from "../ui/LoaderError";
 
 function DealsPage() {
   const VOUCHERS = [
@@ -27,8 +29,7 @@ function DealsPage() {
 
   const {
     data: productsData,
-    isPending: isLoadingProducts,
-    isPlaceholderData,
+    isPending: isFetchingProducts,
     error: productsError,
   } = useProducts({ discounted: true, limit: 9 });
 
@@ -73,7 +74,13 @@ function DealsPage() {
           <Tag size={20} />
           <span className="text-header">Featured Price Drops</span>
         </div>
-        <ProductList products={products} />
+        {isFetchingProducts ? (
+          <ProductListSkeleton length={10} />
+        ) : productsError ? (
+          <LoaderError />
+        ) : (
+          <ProductList products={products} />
+        )}
       </section>
     </div>
   );
