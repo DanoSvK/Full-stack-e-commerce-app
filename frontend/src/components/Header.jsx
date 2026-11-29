@@ -52,7 +52,7 @@ function Header() {
           >
             <ShoppingCart />
             {totalCartCount > 0 && (
-              <span className="absolute top-0.5 right-0.5 bg-accent border border-accent/40 text-blackgit text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center tabular-nums">
+              <span className="absolute top-0.5 right-0.5 bg-accent border border-accent/40 text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center tabular-nums">
                 {totalCartCount}
               </span>
             )}
