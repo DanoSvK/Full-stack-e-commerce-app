@@ -41,7 +41,7 @@ function FiltersSidebar({ onUpdateFilter, filters, onResetFilters }) {
     if (pricesData?.prices && !filters.priceRange) {
       onUpdateFilter("priceRange", pricesData.prices);
     }
-  }, [pricesData]);
+  }, [pricesData, filters.priceRange, onUpdateFilter]);
 
   const {
     data: categoriesData,
