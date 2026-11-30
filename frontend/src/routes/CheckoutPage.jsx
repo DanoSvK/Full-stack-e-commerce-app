@@ -69,9 +69,6 @@ function CheckoutPage() {
   const taxPrice = totalPrice * VAT;
   const totalBeforeTax = totalPrice - taxPrice;
 
-  const onSubmit = (data) => console.log("VALID DATA:", data);
-
-  const onInvalid = (errors) => console.log("INVALID:", errors);
   return (
     <>
       <header className="mb-6">

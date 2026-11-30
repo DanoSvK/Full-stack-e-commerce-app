@@ -18,7 +18,6 @@ export const getWishlist = async () => {
 };
 
 export const syncWishlist = async (wishlist) => {
-  console.log(wishlist);
   const res = await fetch(`${API_BASE_URL}/wishlist`, {
     method: "POST",
     credentials: "include",

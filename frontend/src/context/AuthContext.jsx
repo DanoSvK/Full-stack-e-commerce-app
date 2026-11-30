@@ -55,7 +55,7 @@ function AuthProvider({ children }) {
       });
 
       const data = await res.json();
-      console.log(data);
+
       if (!res.ok) {
         if (data.error?.fieldErrors) {
           throw { fieldErrors: data.error.fieldErrors };
@@ -66,7 +66,6 @@ function AuthProvider({ children }) {
       setUser(data.data.user);
       navigate("/home");
     } catch (err) {
-      console.log(err);
       setError({
         fieldErrors: err.fieldErrors ?? null,
         message: err.message ?? null,
