@@ -9,10 +9,10 @@ const validate = (schema) => (req, res, next) => {
     next();
   } catch (err) {
     if (err instanceof ZodError) {
-      const appErr = new AppError(
-        [...new Set(err.issues.map((issue) => issue.message))].join(". "),
-        400,
-      );
+      const messages = err.issues.map((issue) => issue.message);
+      const uniqueMessages = [...new Set(messages)];
+
+      const appErr = new AppError(uniqueMessages.join(". "), 400);
 
       appErr.fieldErrors = flattenError(err).fieldErrors;
 
