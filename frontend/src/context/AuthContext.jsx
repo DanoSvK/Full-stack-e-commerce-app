@@ -55,18 +55,18 @@ function AuthProvider({ children }) {
       });
 
       const data = await res.json();
-
+      console.log(data);
       if (!res.ok) {
-        // field validation errors
-        if (data.errors?.fieldErrors) {
-          throw { fieldErrors: data.errors.fieldErrors };
+        if (data.error?.fieldErrors) {
+          throw { fieldErrors: data.error.fieldErrors };
         }
-        // general error (wrong password, user exists, etc.)
+
         throw { message: data.message };
       }
       setUser(data.data.user);
       navigate("/home");
     } catch (err) {
+      console.log(err);
       setError({
         fieldErrors: err.fieldErrors ?? null,
         message: err.message ?? null,
