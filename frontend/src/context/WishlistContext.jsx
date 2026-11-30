@@ -17,7 +17,7 @@ export function WishlistContextProvider({ children }) {
 
   const { user, isAuthLoading } = useAuth();
 
-  const { mutate: syncWishlist } = useSyncWishlist();
+  const { mutateAsync: syncWishlist } = useSyncWishlist();
 
   const { data: wishlistDB = [] } = useWishlist(!!user && !isAuthLoading);
 
@@ -33,7 +33,7 @@ export function WishlistContextProvider({ children }) {
 
       try {
         await syncWishlist(wishlist);
-        setWishlist(wishlistDB.map((item) => item.productId));
+        setWishlist([]);
       } catch (error) {
         console.error("Wishlist sync failed:", error);
       }
