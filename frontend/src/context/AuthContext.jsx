@@ -167,7 +167,7 @@ function AuthProvider({ children }) {
 
       const data = await res.json();
       if (!res.ok)
-        throw { message: data.message, fieldErrors: data.errors?.fieldErrors };
+        throw { message: data.message, fieldErrors: data.error?.fieldErrors };
 
       setUser(data.data.user);
       navigate("/home"); // redirect after password reset
@@ -197,7 +197,7 @@ function AuthProvider({ children }) {
 
       const data = await res.json();
       if (!res.ok)
-        throw { message: data.message, fieldErrors: data.errors?.fieldErrors };
+        throw { message: data.message, fieldErrors: data.error?.fieldErrors };
 
       setUser(data.data.user);
     } catch (err) {
