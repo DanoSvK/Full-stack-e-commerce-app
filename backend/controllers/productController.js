@@ -226,19 +226,29 @@ export const getProductCategories = catchAsync(async (req, res) => {
 });
 
 export const getMinMaxPrice = catchAsync(async (req, res) => {
-  const maxPrices = await prisma.product.aggregate({
+  const agg = await prisma.product.aggregate({
+    _min: { price: true, discountPrice: true },
     _max: { price: true, discountPrice: true },
   });
 
-  const minPrices = await prisma.product.aggregate({
-    _min: { price: true, discountPrice: true },
-  });
+  // discountPrice is null when nothing is discounted, so drop the nulls
+  const mins = [agg._min.price, agg._min.discountPrice].filter(
+    (v) => v !== null,
+  );
+  const maxs = [agg._max.price, agg._max.discountPrice].filter(
+    (v) => v !== null,
+  );
 
-  const minPrice = Math.min(minPrices._min.price, minPrices._min.discountPrice);
-  const maxPrice = Math.max(maxPrices._max.price, maxPrices._max.discountPrice);
+  if (mins.length === 0) {
+    return res.status(200).json({
+      status: "success",
+      prices: { min: 0, max: 0 },
+    });
+  }
 
-  res.json({
-    prices: { min: minPrice, max: maxPrice },
+  res.status(200).json({
+    status: "success",
+    prices: { min: Math.min(...mins), max: Math.max(...maxs) },
   });
 });
 
