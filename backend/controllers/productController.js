@@ -2,6 +2,7 @@ import prisma from "../lib/prisma.js";
 import { deleteOne, updateOne, createOne, getOne } from "./handlerFactory.js";
 import APIFeatures from "../utils/apiFeatures.js";
 import catchAsync from "../utils/catchAsync.js";
+import AppError from "../utils/appError.js";
 
 export const createProduct = createOne("product");
 
@@ -166,8 +167,13 @@ export const getAllProducts = catchAsync(async (req, res) => {
   });
 });
 
-export const getProductsById = catchAsync(async (req, res) => {
+export const getProductsById = catchAsync(async (req, res, next) => {
   const ids = req.query.ids;
+
+  if (ids.length === 0) {
+    return next(new AppError("Please, provide at least one product ID", 400));
+  }
+
   const idsArr = ids.split(",");
 
   const products = await prisma.product.findMany({
@@ -190,7 +196,7 @@ export const getProductsById = catchAsync(async (req, res) => {
   });
 
   if (!products || products.length === 0) {
-    return next(new AppError("Error fetching products"));
+    return next(new AppError("Error fetching products", 400));
   }
 
   res.status(200).json({

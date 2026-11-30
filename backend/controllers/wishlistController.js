@@ -72,7 +72,7 @@ export const deleteOneFromWishlist = catchAsync(async (req, res) => {
   res.status(204).json({ status: "success", data: null });
 });
 
-export const deleteAllWishlist = catchAsync(async (req, res) => {
+export const deleteAllWishlist = catchAsync(async (req, res, next) => {
   const wishlist = await prisma.wishlist.deleteMany({
     where: { userId: req.user.id },
   });
