@@ -40,7 +40,7 @@ export function WishlistContextProvider({ children }) {
     }
 
     syncGuestWishlist();
-  }, [user, syncWishlist, wishlist, wishlistDB]);
+  }, [user, syncWishlist, wishlist]);
 
   useEffect(() => {
     localStorage.setItem("wishlist", JSON.stringify(wishlist));
@@ -61,6 +61,7 @@ export function WishlistContextProvider({ children }) {
   useEffect(() => {
     function handleLogout() {
       removeWishlist();
+      hasSynced.current = false;
     }
 
     window.addEventListener("user-logout", handleLogout);
