@@ -239,6 +239,7 @@ export const getMinMaxPrice = catchAsync(async (req, res) => {
     (v) => v !== null,
   );
 
+  // Empty catalog: send a sensible default instead of hanging or returning Infinity
   if (mins.length === 0) {
     return res.status(200).json({
       status: "success",

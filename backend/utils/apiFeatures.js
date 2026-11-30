@@ -11,11 +11,11 @@ const DEFAULT_CONFIG = {
     price: "number",
     stock: "number",
     ratingsAverage: "number",
-    ratingsQuantitiy: "number",
+    ratingsQuantity: "number",
     discountPrice: "number",
   },
   // Fields clients may sort by (?sort=price or ?sort=-price)
-  sortable: ["price", "createdAt", "title", "ratingsAverage", "highestRated"],
+  sortable: ["price", "createdAt", "title", "ratingsAverage"],
   // Fields clients may pick with ?fields=a,b. Empty = feature disabled.
   selectable: [],
   // Used when no valid ?sort= is given
