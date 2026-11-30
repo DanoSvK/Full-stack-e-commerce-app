@@ -1,5 +1,5 @@
-import { ZodError } from "zod";
-import * as z from "zod";
+import { ZodError, flattenError } from "zod";
+import AppError from "../utils/appError.js";
 
 const validate = (schema) => (req, res, next) => {
   try {
@@ -9,13 +9,14 @@ const validate = (schema) => (req, res, next) => {
     next();
   } catch (err) {
     if (err instanceof ZodError) {
-      return res.status(400).json({
-        status: "fail",
-        message: [...new Set(err.issues.map((issue) => issue.message))].join(
-          ". ",
-        ),
-        errors: z.treeifyError(err),
-      });
+      const appErr = new AppError(
+        [...new Set(err.issues.map((issue) => issue.message))].join(". "),
+        400,
+      );
+
+      appErr.fieldErrors = flattenError(err).fieldErrors;
+
+      return next(appErr);
     }
 
     next(err);

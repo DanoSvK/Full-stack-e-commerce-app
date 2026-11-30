@@ -82,6 +82,7 @@ const sendErrorProd = (err, res) => {
     res.status(err.statusCode).json({
       status: err.status,
       message: err.message,
+      ...(err.fieldErrors && { errors: { fieldErrors: err.fieldErrors } }),
     });
   } else {
     // Programming or other unknown error: don't leak error details
