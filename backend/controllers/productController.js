@@ -168,18 +168,18 @@ export const getAllProducts = catchAsync(async (req, res) => {
 });
 
 export const getProductsById = catchAsync(async (req, res, next) => {
-  const ids = req.query.ids;
+  const ids = Array.isArray(req.query.ids) ? req.query.ids : [req.query.ids];
 
   if (ids.length === 0) {
     return next(new AppError("Please, provide at least one product ID", 400));
   }
 
-  const idsArr = ids.split(",");
+  // const idsArr = ids.split(",");
 
   const products = await prisma.product.findMany({
     where: {
       id: {
-        in: idsArr,
+        in: ids,
       },
     },
     include: {
