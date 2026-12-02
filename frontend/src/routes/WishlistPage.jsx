@@ -4,14 +4,13 @@ import { useWishlist } from "../features/wishlist/useWishlist";
 // import ProductListSkeleton from "../components/skeletons/ProductListSkeleton";
 import LoaderError from "../ui/LoaderError";
 import { getEffectivePrice } from "../utils/getEffectivePrice";
-import { useProducts } from "../features/products/useProducts";
-import CartPageSkeleton from "../components/skeletons/CartPageSkeleton";
 import { useAuth } from "../context/AuthContext";
 import WishlistCardList from "../components/WishlistCardList";
 import { WishlistContext } from "../context/WishlistContext";
 import { useContext } from "react";
 import { useDeleteAllWishlist } from "../features/wishlist/useDeleteAllWishlist";
 import WishlistPageSkeleton from "../components/skeletons/WishlistPageSkeleton";
+import { useProductsById } from "../features/products/useProductsById";
 
 function WishlistPage() {
   const { user, isAuthLoading } = useAuth();
@@ -31,39 +30,29 @@ function WishlistPage() {
   const { wishlistCtx, removeWishlistCtx } = useContext(WishlistContext);
 
   const guestWishlist = wishlistCtx;
-
+  // Fetch products (using separate API accepting multiple IDs) based on IDs of cartProducts context
   const {
-    data: productsData,
+    data: populatedGuestWishlistProducts = [],
     isPending: isFetchingProducts,
     error: productsError,
-  } = useProducts({ shouldPaginate: false });
+  } = useProductsById(guestWishlist, !user && !isAuthLoading);
 
   // Guard before doing anything with products
-  if (isFetchingProducts || (isFetchingWishlist && user)) {
+  if (
+    isAuthLoading ||
+    (user && isFetchingWishlist) ||
+    (!user && guestWishlist.length > 0 && isFetchingProducts)
+  ) {
     return <WishlistPageSkeleton />;
   }
 
   if (productsError) return <LoaderError />;
 
-  const productMap = Object.fromEntries(
-    productsData.products.map((p) => [p.id, p]),
-  );
-
   if (wishlistError && user) {
     return <LoaderError />;
   }
 
-  //   if (isFetchingWishlist) {
-  //     return <ProductListSkeleton length={3} />;
-  //   }
-
-  const wishlistProducts = user
-    ? wishlist?.map((item) => ({
-        ...productMap[item.productId],
-      }))
-    : guestWishlist?.map((item) => ({
-        ...productMap[item],
-      }));
+  const wishlistProducts = user ? wishlist : populatedGuestWishlistProducts;
 
   const totalPrice = wishlistProducts?.reduce(
     (total, product) => total + getEffectivePrice(product) * 1,

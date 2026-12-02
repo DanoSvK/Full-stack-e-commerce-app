@@ -15,7 +15,7 @@ function CartPage() {
     onRemoveProductFromCart,
   } = useCart();
 
-  const prods = cartProducts.map((p) => {
+  const cartProductIds = cartProducts.map((p) => {
     return p.id;
   });
   const navigate = useNavigate();
@@ -25,10 +25,12 @@ function CartPage() {
     data: populatedCartProducts = [],
     isPending: isFetchingProducts,
     error: productsError,
-  } = useProductsById(prods);
+  } = useProductsById(cartProductIds);
 
-  if (prods.length === 0) return <EmptyCartPage />;
+  if (cartProductIds.length === 0) return <EmptyCartPage />;
+
   if (isFetchingProducts) return <CartPageSkeleton />;
+
   if (productsError) return <LoaderError />;
 
   // Populate each product with quantity from cart context

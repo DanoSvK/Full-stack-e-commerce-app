@@ -11,19 +11,22 @@ import {
 } from "lucide-react";
 
 import { useCart } from "../context/CartContext";
-import { useProducts } from "../features/products/useProducts";
 import { getEffectivePrice } from "../utils/getEffectivePrice";
 import CartPageSkeleton from "../components/skeletons/CartPageSkeleton";
 import LoaderError from "../ui/LoaderError";
 import { useState } from "react";
 import AddressForm from "../components/AddressForm";
 import Checkbox from "../ui/Checkbox";
+import { useProductsById } from "../features/products/useProductsById";
+import { useAuth } from "../context/AuthContext";
 
 function CheckoutPage() {
   const [deliveryMethod, setDeliveryMethod] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
 
   const [sameAsShipping, setSameAsShipping] = useState(true);
+
+  const { user, isAuthLoading } = useAuth();
 
   const {
     register,
@@ -40,24 +43,31 @@ function CheckoutPage() {
 
   const { cartProducts } = useCart();
 
+  const cartProductIds = cartProducts.map((p) => {
+    return p.id;
+  });
+
   const {
-    data: products,
+    data: populatedCartProducts = [],
     isPending: isFetchingProducts,
     error: productsError,
-  } = useProducts({ shouldPaginate: false });
+  } = useProductsById(cartProductIds, !user && !isAuthLoading);
 
   // Guard before doing anything with products
-  if (isFetchingProducts) return <CartPageSkeleton />;
+  if (isFetchingProducts && cartProductIds.length > 0)
+    return <CartPageSkeleton />;
   if (productsError) return <LoaderError />;
 
-  const productMap = Object.fromEntries(
-    products.products.map((p) => [p.id, p]),
-  );
+  // Populate each product with quantity from cart context
+  // Used to track quantity and correct prices
+  const cartWithProducts = populatedCartProducts.map((product) => {
+    const cartItem = cartProducts.find((item) => item.id === product.id);
 
-  const cartWithProducts = cartProducts.map((item) => ({
-    ...productMap[item.id],
-    quantity: item.quantity,
-  }));
+    return {
+      ...product,
+      quantity: cartItem?.quantity,
+    };
+  });
 
   const totalPrice = cartWithProducts.reduce(
     (total, product) => total + getEffectivePrice(product) * product.quantity,
@@ -68,6 +78,10 @@ function CheckoutPage() {
 
   const taxPrice = totalPrice * VAT;
   const totalBeforeTax = totalPrice - taxPrice;
+
+  const onSubmit = (data) => console.log("VALID DATA:", data);
+
+  const onInvalid = (errors) => console.log("INVALID:", errors);
 
   return (
     <>

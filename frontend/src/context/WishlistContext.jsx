@@ -1,6 +1,5 @@
 import { createContext, useEffect, useRef, useState } from "react";
 import { useAuth } from "./AuthContext";
-import { useWishlist } from "../features/wishlist/useWishlist";
 import { useSyncWishlist } from "../features/wishlist/useSyncWishlist";
 
 export const WishlistContext = createContext({
@@ -15,11 +14,9 @@ export function WishlistContextProvider({ children }) {
     return JSON.parse(localStorage.getItem("wishlist") || "[]");
   });
 
-  const { user, isAuthLoading } = useAuth();
+  const { user } = useAuth();
 
   const { mutateAsync: syncWishlist } = useSyncWishlist();
-
-  const { data: wishlistDB = [] } = useWishlist(!!user && !isAuthLoading);
 
   const hasSynced = useRef(false);
 
@@ -32,7 +29,7 @@ export function WishlistContextProvider({ children }) {
       if (wishlist.length === 0) return;
 
       try {
-        await syncWishlist(wishlist);
+        syncWishlist(wishlist);
         setWishlist([]);
       } catch (error) {
         console.error("Wishlist sync failed:", error);

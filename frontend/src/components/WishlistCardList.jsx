@@ -4,7 +4,11 @@ function WishlistCardList({ wishlistProducts, user }) {
   return (
     <>
       {wishlistProducts.map((product) => (
-        <WishlistCard key={product.id} product={product} user={user} />
+        <WishlistCard
+          key={product.id}
+          product={user ? product.product : product}
+          user={user}
+        />
       ))}
     </>
   );
